@@ -1,4 +1,4 @@
 - [Home](home)
 - [Integrations](integrations)
-  - Javascript
+  - [Integrations Javascript](integrations-javascript)
   - [REST API](rest-api)
