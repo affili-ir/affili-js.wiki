@@ -12,11 +12,6 @@
 
 **This guide offers an overview of the different ways your Affili code can be formatted depending on your use case and needs.**
 
-In this article, you will find the most basic base template, as well as sample templates for the following use cases:
-- Cross-referencing & deduplication
-- Percentage-based commissions
-- Lifetime/Recurring commissions
-- Track a customer (Lead/Trial tracking)
 
 **1-** This is your click tracking code. Regardless of your use case, you must place this code in the head of every page of your website, between the `<head>` and `</head>` HTML tags.
 
@@ -41,9 +36,11 @@ Make sure to replace `YOUR ACCOUNT ID` with your actual account id.
   window.affiliData = window.affiliData || [];function affili(){affiliData.push(arguments);}
 
   affili('create', 'YOUR ACCOUNT ID');
-  affili('conversion', 'Unique Conversion Name', Conversion Amount);
+  affili('conversion', 'Unique Conversion Id', 'Conversion Amount', 'Commission Name');
 </script>
 ```
 
 Make sure to replace `YOUR ACCOUNT ID` with your actual account id.
-- `Unique Conversion Name` is a unique id that should be generated on your end - you need to replace this placeholder text by an actual tag or variable that will automatically inject the respective value on each conversion. It can be anything that is meaningful to you, and unique for each transaction: an order number, transaction number, etc. After a conversion has taken place, you can find this id alongside the conversion on our platform. This makes it very easy to cross-reference data on our platform with your own administration.
+- `Unique Commission Name` is a unique id that should be generated on your end - you need to replace this placeholder text by an actual tag or variable that will automatically inject the respective value on each conversion. It can be anything that is meaningful to you, and unique for each transaction: an order number, transaction number, etc. After a conversion has taken place, you can find this id alongside the conversion on our platform. This makes it very easy to cross-reference data on our platform with your own administration.
+- `Conversion Amount` is the total value of the conversion. We use this value to calculate any percentage-based commissions you might have set up for your program. Be aware you need to replace the placeholder text in the code by the actual tag or variable that passes this data on your website, dynamically injecting a new value on each transaction.
+- `Commission Name` is a unique name that was defined in the Affili commission's section. We use this to find the commission you have set up for your program. Be aware you also need to replace the placeholder text in the code by the correct name.
