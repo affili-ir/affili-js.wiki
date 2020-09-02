@@ -1,8 +1,7 @@
-## REST API
-
-### Table Of contents
+## Table Of contents
 - [Overview](overview)
   - [Version](#version)
+  - [Authentication](authentication)
 - [Conversions](conversions)
 
 
