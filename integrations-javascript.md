@@ -1,6 +1,4 @@
-## Integrating with Javascript
-
-### Out-of-the-box features:
+## Out-of-the-box features:
 - ✅ Conversion tracking
 - ✅ Commission based on order amount
 - ✅ Track affiliate coupon code conversions
