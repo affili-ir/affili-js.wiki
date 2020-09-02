@@ -1,3 +1,3 @@
-<span style="text-align:center;">
+<div style="text-align:center;">
 Written By ❤️
-</span>
+</div>
