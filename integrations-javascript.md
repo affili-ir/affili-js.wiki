@@ -10,23 +10,40 @@
 - ⌛ Auto-handle recurring commissions
 - ⌛ Auto-handle refunds and disputes
 
-This guide offers an overview of the different ways your Affili code can be formatted depending on your use case and needs.
+**This guide offers an overview of the different ways your Affili code can be formatted depending on your use case and needs.**
 
 In this article, you will find the most basic base template, as well as sample templates for the following use cases:
-
 - Cross-referencing & deduplication
 - Percentage-based commissions
 - Lifetime/Recurring commissions
 - Track a customer (Lead/Trial tracking)
 
-1- This is your click tracking code. Regardless of your use case, you must place this code in the head of every page of your website, between the <head> and </head> HTML tags.
+**1-** This is your click tracking code. Regardless of your use case, you must place this code in the head of every page of your website, between the `<head>` and `</head>` HTML tags.
 
-```
-<script src="https://script.tapfiliate.com/tapfiliate.js" type="text/javascript" async></script>
+```javascript
+<script src="https://analytics.affili.ir/scripts/affili-js.js" type="text/javascript" async></script>
 <script type="text/javascript">
-  (function(t,a,p){t.TapfiliateObject=a;t[a]=t[a]||function(){ (t[a].q=t[a].q||[]).push(arguments)}})(window,'tap');
+  window.affiliData = window.affiliData || [];function affili(){affiliData.push(arguments);}
   
-  tap('create', 'YOUR ACCOUNT ID', { integration: "javascript" });
-  tap('detect');
+  affili('create', 'YOUR ACCOUNT ID');
+  affili('detect');
 </script>
 ```
+Make sure to replace `YOUR ACCOUNT ID` with your actual account id.
+
+
+**2-** Whenever a conversion takes place, you will need to signal our platform that this happened. To do so, you can use our conversion page code. This code is usually placed on your thank you page, right after the order has been completed, or the lead data has been collected. There are several levels of integration possible with this code. By far the easiest is by using the following snippet:
+
+
+```javascript
+<script src="https://analytics.affili.ir/scripts/affili-js.js" type="text/javascript" async></script>
+<script type="text/javascript">
+  window.affiliData = window.affiliData || [];function affili(){affiliData.push(arguments);}
+
+  affili('create', 'YOUR ACCOUNT ID');
+  affili('conversion', 'Unique Conversion Name', Conversion Amount);
+</script>
+```
+
+Make sure to replace `YOUR ACCOUNT ID` with your actual account id.
+- `Unique Conversion Name` is a unique id that should be generated on your end - you need to replace this placeholder text by an actual tag or variable that will automatically inject the respective value on each conversion. It can be anything that is meaningful to you, and unique for each transaction: an order number, transaction number, etc. After a conversion has taken place, you can find this id alongside the conversion on our platform. This makes it very easy to cross-reference data on our platform with your own administration.
