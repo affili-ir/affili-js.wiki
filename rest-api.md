@@ -1,8 +1,8 @@
 ## Table Of contents
 - [Overview](overview)
   - [Version](#version)
-  - [Authentication](authentication)
-- [Conversions](conversions)
+  - [Authentication](#authentication)
+- [Conversions](#conversions)
 
 
 A reference guide to the Affili REST API.
