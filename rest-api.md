@@ -3,9 +3,9 @@
   - [Version](#version)
   - [Authentication](#authentication)
 - [Conversions](#conversions)
-  - Retrieve a Conversion
-  - List all conversions
-  - Update a Conversion
+  - [Retrieve a Conversion](#get-retrieve-a-conversion)
+  - [List all conversions](#get-list-all-conversions)
+  - [Update a Conversion](#post-update-a-conversion)
 
 
 A reference guide to the Affili REST API.
