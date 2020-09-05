@@ -19,40 +19,114 @@ authorization: Bearer "YOUR_ACCESS_ID"
 ```
 You can find and manage your `Access Id` in your developer's section of your panel.
 
-###Conversions
+### Conversions
 
-#### Retrieve a Conversion
-`/api/merchants/conversions/eroxr`
+#### `GET` Retrieve a Conversion
+`/api/merchants/conversions/{id}`
+
+##### Sample result
+
+```JSON
+{
+    "status": "ok",
+    "tag": "findConversion",
+    "data": {
+        "id": "eroxr",
+        "publisher": {
+            "id": "0j18r",
+            "name": "John Doe"
+        },
+        "status": 1,
+        "type": 6,
+        "wage": 40,
+        "amount": 200,
+        "created_at": "1399-01-17 12:46:38",
+        "updated_at": "1399-02-10 19:30:50",
+        "external_id": "1234",
+        "commissions": [
+            {
+                "id": "eroxr",
+                "name": "buy",
+                "sub_amount": 200
+            }
+        ],
+        "is_closed": 1,
+        "checked_out": 1,
+        "client": {
+            "agents": [
+                "Chrome"
+            ],
+            "ips": [
+                "127.0.0.1"
+            ]
+        },
+        "clicks": []
+    },
+    "api_version": "1.0.0"
+}
+``` 
+
+|  Column | Description |
+|---|---|
+| id | Primary initial key |
+| publisher | User with publisher role where created conversion |
+| type | Type of conversion where can be 'buy_referral' or 'buy_code' |
+| status | Status of conversion |
+| wage | Amount of Affili's fee |
+| amount | Total order amount |
+| external_id | Shopping order number |
+| commissions | An array of commissions where `name` is commission key and `sub_amount` is the amount of category order`  |
+| is_closed |  Is conversion editable or not
+| checked_out | Is conversion checked out or not |
+| client | Client data |
+| clicks | Clicks data |
+
+**Status can be the following variables**
+
+    pending: 0, approved: 1, rejected: 2, duplicated: 3
 
 ***
 
-**id:** Primary initial key
+#### `GET` List all conversions
+`api/merchants/conversions`
 
-**publisher:** User with publisher role where created conversion
+> URI Parameters
 
-**type**: Type of conversion where can be 'buy_referral' or 'buy_code'
-
-**status**: Status of conversion where can be the following variables.
-
-> pending: 0, approved: 1, rejected: 2, duplicated: 3
-
-**wage:** Amount of Affili's fee
-
-**amount:** Total order amount
-
-**external_id:** Shopping order number
-
-**commissions**: An array of commissions
-
-    name: Commission key
-    sub_amount: Amount of category order
-
-**is_closed:** Is conversion editable or not
-
-**checked_out:** Is conversion checked out or not
-
-**client:** Client data
-
-**clicks:** Clicks data
+```JSON
+{
+    "status": "",
+    "type": "",
+    "external_id": "",
+    "is_closed": "",
+    "checked_out": "",
+    "min_commission_amount": "",
+    "max_commission_amount": "",
+    "min_created_at": "",
+    "max_created_at": "",
+    "min_updated_at": "",
+    "max_updated_at": "",
+    "min_amount": "",
+    "max_amount": "",
+    "min_wage": "",
+    "max_wage": ""
+}
+```
 
 ***
+
+#### `POST` Update a Conversion
+`api/merchants/conversions/{id}`
+
+##### Arguments
+
+| argument | Description |
+| --- | --- |
+| external_id | Shopping order id |
+| amount | Total amount of order |
+| commissions | An array of commissions where `name` is commission key and `sub_amount` is the amount of category order` |
+| type | Type of conversion where can be 'buy_referral' or 'buy_code' |
+| status | Status of conversion |
+
+**Status can be the following variables**
+
+    pending: 0, approved: 1, rejected: 2, duplicated: 3
