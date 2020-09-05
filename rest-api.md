@@ -130,3 +130,20 @@ You can find and manage your `Access Id` in your developer's section of your pan
 **Status can be the following variables**
 
     pending: 0, approved: 1, rejected: 2, duplicated: 3
+
+##### Sample request
+```
+curl --location --request POST 'https://core.affili.ir/api/merchants/conversions/eroxr' \
+--data-raw '{
+    "external_id": "123",
+    "amount": "2000",
+    "commissions": [
+        {
+            "name": "buy",
+            "sub_amount": "2000"
+        }
+    ],
+    "type": "buy_referral",
+    "status": "1"
+}'
+```
