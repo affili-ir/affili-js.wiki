@@ -23,18 +23,18 @@ You can find and manage your `Access Id` in your developer's section of your pan
 
 #### Retrieve a Conversion
 `/api/merchants/conversions/eroxr`
-**id:** Primry initial key
+
+***
+
+**id:** Primary initial key
 
 **publisher:** User with publisher role where created conversion
 
 **type**: Type of conversion where can be 'buy_referral' or 'buy_code'
 
-**status**: Status of conversion where can be following variables.
+**status**: Status of conversion where can be the following variables.
 
-    pending: 0
-    approved: 1
-    rejected: 2
-    duplicated: 3
+> pending: 0, approved: 1, rejected: 2, duplicated: 3
 
 **wage:** Amount of Affili's fee
 
@@ -55,3 +55,4 @@ You can find and manage your `Access Id` in your developer's section of your pan
 
 **clicks:** Clicks data
 
+***
