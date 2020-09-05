@@ -89,7 +89,7 @@ You can find and manage your `Access Id` in your developer's section of your pan
 ***
 
 #### `GET` List all conversions
-`api/merchants/conversions`
+`/api/merchants/conversions`
 
 ##### URI Parameters
 ```JSON
@@ -115,7 +115,7 @@ You can find and manage your `Access Id` in your developer's section of your pan
 ***
 
 #### `POST` Update a Conversion
-`api/merchants/conversions/{id}`
+`/api/merchants/conversions/{id}`
 
 ##### Arguments
 | argument | Description |
