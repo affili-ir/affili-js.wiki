@@ -2,6 +2,7 @@
 - [Overview](overview)
   - [Version](#version)
   - [Authentication](#authentication)
+  - [Base API URL](#base-api-url)
 - [Conversions](#conversions)
   - [Retrieve a Conversion](#get-retrieve-a-conversion)
   - [List all conversions](#get-list-all-conversions)
@@ -21,6 +22,9 @@ Authentication with the Affili API is achieved by sending your `ACCESS ID` along
 authorization: Bearer "YOUR_ACCESS_ID"
 ```
 You can find and manage your `Access Id` in your developer's section of your panel.
+
+### Base API URL
+`https://core.affili.ir/`
 
 ### Conversions
 
