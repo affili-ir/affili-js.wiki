@@ -104,14 +104,16 @@ You can find and manage your `Access Id` in your developer's section of your pan
 | checked_out | 0 or 1 |
 | min_commission_amount | integer |
 | max_commission_amount | integer |
-| min_created_at | timestamp |
-| max_created_at | timestamp |
-| min_updated_at | timestamp |
-| max_updated_at | timestamp |
+| min_created_at | date-time |
+| max_created_at | date-time |
+| min_updated_at | date-time |
+| max_updated_at | date-time |
 | min_amount | integer |
 | max_amount | integer |
 | min_wage | integer |
 | max_wage | integer |
+
+*Note:* All of the date-times must be the Gregorian date.
 
 ***
 
