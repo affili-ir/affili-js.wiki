@@ -3,6 +3,9 @@
   - [Version](#version)
   - [Authentication](#authentication)
 - [Conversions](#conversions)
+  - Retrieve a Conversion
+  - List all conversions
+  - Update a Conversion
 
 
 A reference guide to the Affili REST API.
@@ -81,17 +84,14 @@ You can find and manage your `Access Id` in your developer's section of your pan
 | client | Client data |
 | clicks | Clicks data |
 
-**Status can be the following variables**
-
-    pending: 0, approved: 1, rejected: 2, duplicated: 3
+*Status can be the following variables* `pending: 0, approved: 1, rejected: 2, duplicated: 3`
 
 ***
 
 #### `GET` List all conversions
 `api/merchants/conversions`
 
-> URI Parameters
-
+##### URI Parameters
 ```JSON
 {
     "status": "",
@@ -118,7 +118,6 @@ You can find and manage your `Access Id` in your developer's section of your pan
 `api/merchants/conversions/{id}`
 
 ##### Arguments
-
 | argument | Description |
 | --- | --- |
 | external_id | Shopping order id |
@@ -127,9 +126,7 @@ You can find and manage your `Access Id` in your developer's section of your pan
 | type | Type of conversion where can be 'buy_referral' or 'buy_code' |
 | status | Status of conversion |
 
-**Status can be the following variables**
-
-    pending: 0, approved: 1, rejected: 2, duplicated: 3
+*Status can be the following variables* `pending: 0, approved: 1, rejected: 2, duplicated: 3`
 
 ##### Sample request
 ```
