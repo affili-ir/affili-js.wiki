@@ -96,25 +96,22 @@ You can find and manage your `Access Id` in your developer's section of your pan
 `/api/merchants/conversions`
 
 ##### URI Parameters
-```JSON
-{
-    "status": "",
-    "type": "",
-    "external_id": "",
-    "is_closed": "",
-    "checked_out": "",
-    "min_commission_amount": "",
-    "max_commission_amount": "",
-    "min_created_at": "",
-    "max_created_at": "",
-    "min_updated_at": "",
-    "max_updated_at": "",
-    "min_amount": "",
-    "max_amount": "",
-    "min_wage": "",
-    "max_wage": ""
-}
-```
+| Parameter | Type |
+| --- | --- |
+| status | 0 or 1 0r 2 or 3 |
+| external_id | string |
+| is_closed | 0 or 1 |
+| checked_out | 0 or 1 |
+| min_commission_amount | integer |
+| max_commission_amount | integer |
+| min_created_at | timestamp |
+| max_created_at | timestamp |
+| min_updated_at | timestamp |
+| max_updated_at | timestamp |
+| min_amount | integer |
+| max_amount | integer |
+| min_wage | integer |
+| max_wage | integer |
 
 ***
 
