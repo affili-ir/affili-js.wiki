@@ -19,3 +19,39 @@ authorization: Bearer "YOUR_ACCESS_ID"
 ```
 You can find and manage your `Access Id` in your developer's section of your panel.
 
+###Conversions
+
+#### Retrieve a Conversion
+`/api/merchants/conversions/eroxr`
+**id:** Primry initial key
+
+**publisher:** User with publisher role where created conversion
+
+**type**: Type of conversion where can be 'buy_referral' or 'buy_code'
+
+**status**: Status of conversion where can be following variables.
+
+    pending: 0
+    approved: 1
+    rejected: 2
+    duplicated: 3
+
+**wage:** Amount of Affili's fee
+
+**amount:** Total order amount
+
+**external_id:** Shopping order number
+
+**commissions**: An array of commissions
+
+    name: Commission key
+    sub_amount: Amount of category order
+
+**is_closed:** Is conversion editable or not
+
+**checked_out:** Is conversion checked out or not
+
+**client:** Client data
+
+**clicks:** Clicks data
+
