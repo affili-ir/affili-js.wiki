@@ -3,7 +3,7 @@
   - [Version](#version)
   - [Authentication](#authentication)
   - [Base API URL](#base-api-url)
-- [Cookie](#cookie)
+- [Cookies](#cookies)
   - [Set Cookie](#post-set-cookie)
 - [Conversions](#conversions)
   - [Retrieve a Conversion](#get-retrieve-a-conversion)
@@ -29,7 +29,7 @@ You can find and manage your `Access Id` in your developer's section of your pan
 ### Base API URL
 `https://core.affili.ir/`
 
-### Cookie
+### Cookies
 
 #### `POST` Set Cookie
 `/api/merchants/set-cookie`
@@ -181,7 +181,7 @@ curl --location --request POST 'https://core.affili.ir/api/merchants/conversions
 | type | `required` Type of conversion where can be 'buy', 'click', 'lead' |
 | name | `required if type='lead'` The name of the CPL commission |
 
-***Note:*** An `external_id` is a unique id for the conversion. It can be anything that is meaningful to you, like an order number, user id, email address, etc… After a conversion has taken place, you can find this id alongside the conversion on our platform. This makes it very easy to cross-reference data on our platform with your own administration. This id has to be unique for every conversion.
+***Note:*** An `external_id` is a unique id for the conversion. It can be anything meaningful to you, like an order number, user id, email address, etc… After a conversion has taken place, you can find this id alongside the conversion on our platform. This makes it very easy to cross-reference data on our platform with your administration. This id has to be unique for every conversion.
 
 ##### Sample request
 ```
