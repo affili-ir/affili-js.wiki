@@ -174,8 +174,7 @@ curl --location --request POST 'https://core.affili.ir/api/merchants/conversions
 --data-raw '{
     "external_id": "12345",
     "amount": "10000",
-    "token": "eyJpdiI6IjBtZGhoaE03SmRHMTJhNGlBVW5UK0E9PSIsInZhbHVlIjoiTVRDZ09sdHd6WnpUUzlJREM1ZlwvY0lDOHUyaVcxanlEWTRSTnBVNG13RmV
-KcGZBMmc4UGQzUmUwbzZUYmU1aXEiLCJtYWMiOiIxOWJjZDkwNjA0MGJmOGZhZDUyMzJhNjEyYzVlNjA3Zjc1OTEyZDE2MmEzMmJjNDE1NzEzYWQ2NTA3OTE5M2I4In0",
+    "token": "eyJpdiI6IjBtZGhoaE03SmRHMTDUyMzJhNjEc1OTEyZDE2M2NTA3OTE5M2I4In0",
     "aff_id": "affili12439651d0m",
     "referrer": "5f53a29fb867dd7df313d4e2",
     "commissions": [
