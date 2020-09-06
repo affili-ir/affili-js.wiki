@@ -7,6 +7,7 @@
   - [Retrieve a Conversion](#get-retrieve-a-conversion)
   - [List all conversions](#get-list-all-conversions)
   - [Update a Conversion](#post-update-a-conversion)
+  - [Create a Conversion](#post-create-a-conversion)
 
 
 A reference guide to the Affili REST API.
@@ -77,11 +78,11 @@ You can find and manage your `Access Id` in your developer's section of your pan
 |---|---|
 | id | Primary initial key |
 | publisher | User with publisher role where created conversion |
-| type | Type of conversion where can be 'buy_referral' or 'buy_code' |
+| type | Type of conversion where can be 'buy', 'click', 'lead' |
 | status | Status of conversion |
 | wage | Amount of Affili's fee |
 | amount | Total order amount |
-| external_id | Shopping order number |
+| external_id | A unique id for this conversion |
 | commissions | An array of commissions where `name` is commission key and `sub_amount` is the amount of category order`  |
 | is_closed |  Is conversion editable or not
 | checked_out | Is conversion checked out or not |
@@ -123,10 +124,10 @@ You can find and manage your `Access Id` in your developer's section of your pan
 ##### Arguments
 | argument | Description |
 | --- | --- |
-| external_id | Shopping order id |
+| external_id | A unique id for this conversion |
 | amount | Total amount of order |
 | commissions | An array of commissions where `name` is commission key and `sub_amount` is the amount of category order` |
-| type | Type of conversion where can be 'buy_referral' or 'buy_code' |
+| type | Type of conversion where can be 'buy', 'click', 'lead' |
 | status | Status of conversion |
 
 *Status can be the following variables* `pending: 0, approved: 1, rejected: 2, duplicated: 3`
@@ -143,7 +144,25 @@ curl --location --request POST 'https://core.affili.ir/api/merchants/conversions
             "sub_amount": "2000"
         }
     ],
-    "type": "buy_referral",
+    "type": "buy",
     "status": "1"
 }'
 ```
+
+***
+
+#### `POST` Create a conversion
+`/api/merchants/conversions`
+
+##### Arguments
+| argument | Description |
+| --- | --- |
+| external_id | A unique id for this conversion |
+| amount | Total amount of order |
+| token | A client's identifier. This corresponds to the value of the token in the `set-cookie` API |
+| aff_id | An affiliate’s id. This corresponds to the value of aff_id= in their referral link |
+| referrer | An affiliate’s referral code. This corresponds to the value of referrer= in their referral link |
+| commissions | An array of commissions where `name` is commission key and `sub_amount` is the amount of category order` |
+| type | Type of conversion where can be 'buy', 'click', 'lead' |
+
+*Note:* An `external_id` is a unique id for the conversion. It can be anything that is meaningful to you, like an order number, user id, email address, etc… After a conversion has taken place, you can find this id alongside the conversion on our platform. This makes it very easy to cross-reference data on our platform with your own administration. This id has to be unique for every conversion.
