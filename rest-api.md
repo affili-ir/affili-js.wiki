@@ -124,11 +124,11 @@ You can find and manage your `Access Id` in your developer's section of your pan
 ##### Arguments
 | argument | Description |
 | --- | --- |
-| external_id | A unique id for this conversion |
-| amount | Total amount of order |
-| commissions | An array of commissions where `name` is commission key and `sub_amount` is the amount of category order` |
-| type | Type of conversion where can be 'buy', 'click', 'lead' |
-| status | Status of conversion |
+| external_id | `optional` A unique id for this conversion |
+| amount | `optional` Total amount of order |
+| commissions | `required if amount set` An array of commissions where `name` is commission key and `sub_amount` is the amount of category order` |
+| type | `optional` Type of conversion where can be 'buy', 'click', 'lead' |
+| status | `optional` Status of conversion |
 
 *Status can be the following variables* `pending: 0, approved: 1, rejected: 2, duplicated: 3`
 
@@ -166,21 +166,22 @@ curl --location --request POST 'https://core.affili.ir/api/merchants/conversions
 | type | `required` Type of conversion where can be 'buy', 'click', 'lead' |
 | name | `required if type='lead'` The name of the CPL commission |
 
-*Note:* An `external_id` is a unique id for the conversion. It can be anything that is meaningful to you, like an order number, user id, email address, etc… After a conversion has taken place, you can find this id alongside the conversion on our platform. This makes it very easy to cross-reference data on our platform with your own administration. This id has to be unique for every conversion.
+***Note:*** An `external_id` is a unique id for the conversion. It can be anything that is meaningful to you, like an order number, user id, email address, etc… After a conversion has taken place, you can find this id alongside the conversion on our platform. This makes it very easy to cross-reference data on our platform with your own administration. This id has to be unique for every conversion.
 
 ##### Sample request
 ```
 curl --location --request POST 'https://core.affili.ir/api/merchants/conversions' \
 --data-raw '{
-    "external_id": "12344",
-    "amount": "111",
-    "token": "eyJpdiI6IjBtZGhoaE03SmRHMTJhNGlBVW5UK0E9PSIsInZhbHVlIjoiTVRDZ09sdHd6WnpUUzlJREM1ZlwvY0lDOHUyaVcxanlEWTRSTnBVNG13RmVKcGZBMmc4UGQzUmUwbzZUYmU1aXEiLCJtYWMiOiIxOWJjZDkwNjA0MGJmOGZhZDUyMzJhNjEyYzVlNjA3Zjc1OTEyZDE2MmEzMmJjNDE1NzEzYWQ2NTA3OTE5M2I4In0",
+    "external_id": "12345",
+    "amount": "10000",
+    "token": "eyJpdiI6IjBtZGhoaE03SmRHMTJhNGlBVW5UK0E9PSIsInZhbHVlIjoiTVRDZ09sdHd6WnpUUzlJREM1ZlwvY0lDOHUyaVcxanlEWTRSTnBVNG13RmV
+KcGZBMmc4UGQzUmUwbzZUYmU1aXEiLCJtYWMiOiIxOWJjZDkwNjA0MGJmOGZhZDUyMzJhNjEyYzVlNjA3Zjc1OTEyZDE2MmEzMmJjNDE1NzEzYWQ2NTA3OTE5M2I4In0",
     "aff_id": "affili12439651d0m",
     "referrer": "5f53a29fb867dd7df313d4e2",
     "commissions": [
         {
-            "name": "default2",
-            "sub_amount": "100"
+            "name": "buy",
+            "sub_amount": "10000"
         }
     ],
     "type": "buy"
