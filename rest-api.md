@@ -3,6 +3,7 @@
   - [Version](#version)
   - [Authentication](#authentication)
   - [Base API URL](#base-api-url)
+- [Set Cookie](#post-set-cookie)
 - [Conversions](#conversions)
   - [Retrieve a Conversion](#get-retrieve-a-conversion)
   - [List all conversions](#get-list-all-conversions)
@@ -26,6 +27,19 @@ You can find and manage your `Access Id` in your developer's section of your pan
 
 ### Base API URL
 `https://core.affili.ir/`
+
+### Cookie
+
+#### `POST` Set Cookie
+`/api/merchants/set-cookie`
+
+##### Sample request
+```
+curl --location --request POST 'https://core.affili.ir/api/merchants/set-cookie' \
+--data-raw '{
+    "referrer": "5f53a29fb867dd7df313d4e2"
+}'
+```
 
 ### Conversions
 
